@@ -1,0 +1,120 @@
+{
+  "fonts": [
+    {
+      "name": "宋体",
+      "family": [
+        "SimSun",
+        "Songti SC",
+        "serif"
+      ]
+    },
+    {
+      "name": "楷体",
+      "family": [
+        "KaiTi",
+        "Kaiti SC",
+        "serif"
+      ]
+    },
+    {
+      "name": "汇文明朝体",
+      "family": [
+        "Huiwen Mincho",
+        "汇文明朝体",
+        "匯文明朝體",
+        "SimSun",
+        "serif"
+      ]
+    },
+    {
+      "name": "仿宋",
+      "family": [
+        "FangSong",
+        "STFangsong",
+        "serif"
+      ]
+    },
+    {
+      "name": "黑体",
+      "family": [
+        "SimHei",
+        "Heiti SC",
+        "sans-serif"
+      ]
+    },
+    {
+      "name": "微软雅黑",
+      "family": [
+        "Microsoft YaHei",
+        "PingFang SC",
+        "sans-serif"
+      ]
+    },
+    {
+      "name": "幼圆",
+      "family": [
+        "YouYuan",
+        "Yuanti SC",
+        "sans-serif"
+      ]
+    },
+    {
+      "name": "隶书",
+      "family": [
+        "LiSu",
+        "STLiti",
+        "serif"
+      ]
+    }
+  ],
+  "palettes": [
+    {
+      "name": "蜜橘",
+      "colors": [
+        "#ffe884",
+        "#ffbc54",
+        "#f28338"
+      ]
+    },
+    {
+      "name": "松柏",
+      "colors": [
+        "#b7e5cd",
+        "#60bd99",
+        "#197862"
+      ]
+    },
+    {
+      "name": "潮汐",
+      "colors": [
+        "#b6e1fa",
+        "#5eafe6",
+        "#2560ae"
+      ]
+    },
+    {
+      "name": "藤萝",
+      "colors": [
+        "#e1cffb",
+        "#b394ed",
+        "#7246b5"
+      ]
+    },
+    {
+      "name": "山茶",
+      "colors": [
+        "#ffd1db",
+        "#f5829a",
+        "#bf375b"
+      ]
+    },
+    {
+      "name": "烟墨",
+      "colors": [
+        "#ccd6dd",
+        "#889fae",
+        "#415367"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{{ define "head" }}
+  {{ $style := resources.Get "wall/wall.css" | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+{{ end }}
+{{ define "body-class" }}wall-page{{ end }}
+{{ define "main" }}
+  {{ $records := os.ReadFile "data/wall.json" | transform.Unmarshal (dict "format" "json") }}
+  <section class="diary" aria-labelledby="wall-title" data-presets="{{ (os.ReadFile "data/wallpresets.json" | transform.Unmarshal (dict "format" "json")) | jsonify }}" data-look="{{ $records.look | default (dict) | jsonify }}" data-records="{{ $records.entries | jsonify }}">
+    <header class="intro">
+      <div><h1 id="wall-title">格子墙</h1><p>看过的电影，读过的书。</p></div>
+      <div class="years">
+        <button id="prev-year" aria-label="上一年">‹</button>
+        <strong id="wall-year">2027</strong>
+        <button id="next-year" aria-label="下一年">›</button>
+      </div>
+    </header>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="按类型筛选">
+        <button data-type="all" aria-pressed="true">全部</button>
+        <button data-type="movie" aria-pressed="false">电影</button>
+        <button data-type="horror" aria-pressed="false">恐怖片</button>
+        <button data-type="book" aria-pressed="false">书籍</button>
+      </div>
+      <select id="jump-month" aria-label="跳至月份"></select>
+    </div>
+    <div class="day-scroll"><div class="day-grid" role="group" aria-label="年度日历，方向键切换日期"></div></div>
+    <div class="day-key">
+      <span id="wall-days"></span>
+      <span class="legend" aria-label="每日作品数">
+        <i data-n="0"></i>0 <i data-n="1"></i>1 <i data-n="2"></i>2 <i data-n="3"></i>3+
+      </span>
+    </div>
+    <div class="stats" aria-live="polite"></div>
+    <div class="caption">
+      <h2 id="notes-title"></h2>
+      <button id="notes-switch">最近记录</button>
+    </div>
+    <div id="notes" aria-live="polite"></div>
+    <noscript>请启用 JavaScript 查看格子墙。</noscript>
+  </section>
+  {{ $script := resources.Get "wall/wall.js" | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" defer></script>
+  {{ partialCached "footer/footer" . }}
+{{ end }}
